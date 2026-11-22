@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://dedakhrqqpn1s"]
+
+[ext_resource type="Script" uid="uid://dqba00s446rix" path="res://bipf-snake/Scripts/start.gd" id="1_t5uad"]
+[ext_resource type="Script" uid="uid://6ucg0teryiq8" path="res://bipf-snake/Scripts/quit.gd" id="2_sm2mb"]
+
+[node name="Node2D" type="Node2D" unique_id=1410403766]
+
+[node name="Label" type="Label" parent="." unique_id=1219633405]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "BIPF - SNAKE"
+
+[node name="Button_Start" type="Button" parent="." unique_id=93939900]
+offset_top = 32.0
+offset_right = 46.0
+offset_bottom = 63.0
+text = "Start"
+script = ExtResource("1_t5uad")
+
+[node name="Button_Scores" type="Button" parent="." unique_id=1324720678]
+offset_top = 67.0
+offset_right = 59.0
+offset_bottom = 98.0
+text = "Scores"
+
+[node name="Button_Quit" type="Button" parent="." unique_id=385316864]
+offset_top = 102.0
+offset_right = 46.0
+offset_bottom = 133.0
+text = "Quit"
+script = ExtResource("2_sm2mb")
+
+[connection signal="pressed" from="Button_Start" to="Button_Start" method="_on_pressed"]
+[connection signal="pressed" from="Button_Scores" to="Button_Scores" method="_on_pressed"]
+[connection signal="pressed" from="Button_Quit" to="Button_Quit" method="_on_pressed"]
