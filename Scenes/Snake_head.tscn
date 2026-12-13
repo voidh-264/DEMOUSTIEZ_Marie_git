@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://c6jqh675xh8aa"]
+
+[ext_resource type="Script" uid="uid://3ig37jnhht1f" path="res://bipf-snake/Scripts/snake_head.gd" id="1_ybfku"]
+[ext_resource type="Texture2D" uid="uid://bww1pltfq7ncl" path="res://bipf-snake/Assets/fastForward.png" id="2_4o4fv"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+
+[node name="Area2D" type="Area2D" unique_id=1407898731]
+script = ExtResource("1_ybfku")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1801297198]
+shape = SubResource("CircleShape2D_g4v7s")
+disabled = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1620980082]
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("2_4o4fv")

@@ -1,8 +1,13 @@
 [gd_scene format=3 uid="uid://ce55lfup4i4ra"]
 
+[ext_resource type="PackedScene" uid="uid://c6jqh675xh8aa" path="res://bipf-snake/Scenes/Snake_head.tscn" id="1_haggo"]
+
 [node name="Node2D" type="Node2D" unique_id=755564610]
 
 [node name="Label" type="Label" parent="." unique_id=441868234]
 offset_right = 40.0
 offset_bottom = 23.0
 text = "Ceci est le jeu"
+
+[node name="Area2D" parent="." unique_id=1407898731 instance=ExtResource("1_haggo")]
+position = Vector2(38.510685, 17.185707)
