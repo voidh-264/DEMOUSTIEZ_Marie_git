@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c6jqh675xh8aa"]
 
-[ext_resource type="Script" uid="uid://3ig37jnhht1f" path="res://bipf-snake/Scripts/snake_head.gd" id="1_ybfku"]
-[ext_resource type="Texture2D" uid="uid://bww1pltfq7ncl" path="res://bipf-snake/Assets/fastForward.png" id="2_4o4fv"]
+[ext_resource type="Script" uid="uid://3ig37jnhht1f" path="res://examen-bipf/Scripts/character.gd" id="1_ybfku"]
+[ext_resource type="Texture2D" uid="uid://bww1pltfq7ncl" path="res://examen-bipf/Assets/fastForward.png" id="2_4o4fv"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
 

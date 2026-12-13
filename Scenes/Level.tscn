@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ce55lfup4i4ra"]
 
-[ext_resource type="PackedScene" uid="uid://c6jqh675xh8aa" path="res://bipf-snake/Scenes/Snake_head.tscn" id="1_haggo"]
+[ext_resource type="PackedScene" uid="uid://c6jqh675xh8aa" path="res://examen-bipf/Scenes/character.tscn" id="1_haggo"]
 
 [node name="Node2D" type="Node2D" unique_id=755564610]
 
