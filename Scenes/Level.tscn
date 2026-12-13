@@ -1,13 +1,56 @@
 [gd_scene format=3 uid="uid://ce55lfup4i4ra"]
 
-[ext_resource type="PackedScene" uid="uid://c6jqh675xh8aa" path="res://examen-bipf/Scenes/character.tscn" id="1_haggo"]
+[ext_resource type="PackedScene" uid="uid://c6jqh675xh8aa" path="res://examen-bipf/Scenes/Character.tscn" id="1_haggo"]
+
+[sub_resource type="Gradient" id="Gradient_nskcs"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_nskcs"]
+gradient = SubResource("Gradient_nskcs")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nskcs"]
+size = Vector2(168, 22)
 
 [node name="Node2D" type="Node2D" unique_id=755564610]
 
-[node name="Label" type="Label" parent="." unique_id=441868234]
-offset_right = 40.0
-offset_bottom = 23.0
-text = "Ceci est le jeu"
+[node name="Character2D" parent="." unique_id=1407898731 instance=ExtResource("1_haggo")]
+position = Vector2(14, 546)
 
-[node name="Area2D" parent="." unique_id=1407898731 instance=ExtResource("1_haggo")]
-position = Vector2(38.510685, 17.185707)
+[node name="Plateform2D" type="StaticBody2D" parent="." unique_id=1658862722]
+position = Vector2(139, 610)
+metadata/_edit_group_ = true
+
+[node name="PlateformSprite2D" type="Sprite2D" parent="Plateform2D" unique_id=359210512]
+position = Vector2(-3.8146973e-06, 11)
+scale = Vector2(0.65625, 22)
+texture = SubResource("GradientTexture1D_nskcs")
+
+[node name="PlateformCollisionShape2D" type="CollisionShape2D" parent="Plateform2D" unique_id=1086968039]
+position = Vector2(0, 11)
+shape = SubResource("RectangleShape2D_nskcs")
+
+[node name="Plateform2D2" type="StaticBody2D" parent="." unique_id=1317966611]
+position = Vector2(88, 556)
+metadata/_edit_group_ = true
+
+[node name="PlateformSprite2D" type="Sprite2D" parent="Plateform2D2" unique_id=1786791152]
+position = Vector2(-3.8146973e-06, 11)
+scale = Vector2(0.65625, 22)
+texture = SubResource("GradientTexture1D_nskcs")
+
+[node name="PlateformCollisionShape2D" type="CollisionShape2D" parent="Plateform2D2" unique_id=2142828505]
+position = Vector2(0, 11)
+shape = SubResource("RectangleShape2D_nskcs")
+
+[node name="Plateform2D3" type="StaticBody2D" parent="." unique_id=617983767]
+position = Vector2(356, 540)
+metadata/_edit_group_ = true
+
+[node name="PlateformSprite2D" type="Sprite2D" parent="Plateform2D3" unique_id=1489876796]
+position = Vector2(-3.8146973e-06, 11)
+scale = Vector2(0.65625, 22)
+texture = SubResource("GradientTexture1D_nskcs")
+
+[node name="PlateformCollisionShape2D" type="CollisionShape2D" parent="Plateform2D3" unique_id=1810228786]
+position = Vector2(0, 11)
+shape = SubResource("RectangleShape2D_nskcs")
