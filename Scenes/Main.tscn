@@ -17,19 +17,12 @@ offset_bottom = 63.0
 text = "Start"
 script = ExtResource("1_t5uad")
 
-[node name="Button_Scores" type="Button" parent="." unique_id=1324720678]
-offset_top = 67.0
-offset_right = 59.0
-offset_bottom = 98.0
-text = "Scores"
-
 [node name="Button_Quit" type="Button" parent="." unique_id=385316864]
-offset_top = 102.0
+offset_top = 76.0
 offset_right = 46.0
-offset_bottom = 133.0
+offset_bottom = 107.0
 text = "Quit"
 script = ExtResource("2_sm2mb")
 
 [connection signal="pressed" from="Button_Start" to="Button_Start" method="_on_pressed"]
-[connection signal="pressed" from="Button_Scores" to="Button_Scores" method="_on_pressed"]
 [connection signal="pressed" from="Button_Quit" to="Button_Quit" method="_on_pressed"]
