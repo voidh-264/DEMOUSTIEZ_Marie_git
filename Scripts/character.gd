@@ -12,7 +12,7 @@ func _physics_process(delta):
 	
 	#character jumps when pressed space
 	if Input.is_action_just_pressed("jump") and is_on_floor():
-		velocity.y = -300
+		velocity.y = -400
 	
 	#character flips depending on direction
 	if direction != 0:

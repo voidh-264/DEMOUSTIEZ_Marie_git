@@ -4,17 +4,17 @@
 [ext_resource type="Texture2D" uid="uid://bww1pltfq7ncl" path="res://examen-bipf/Assets/fastForward.png" id="2_4o4fv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4q1vv"]
-size = Vector2(27, 23)
+size = Vector2(16, 13)
 
 [node name="Character" type="CharacterBody2D" unique_id=1027273025]
 script = ExtResource("1_ybfku")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=797263935]
-scale = Vector2(0.7, 0.7)
+scale = Vector2(0.4, 0.4)
 texture = ExtResource("2_4o4fv")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=310005541]
-position = Vector2(0.5, 0.5)
+position = Vector2(0, 0.5)
 shape = SubResource("RectangleShape2D_4q1vv")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1556793708]
