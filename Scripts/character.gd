@@ -1,26 +1,14 @@
-extends Area2D
-class_name character
+extends CharacterBody2D
+#Set gravity and speed variables and exports them to inspector
+@export var speed = 100
+@export var gravity = 098
 
-#character movement speed
-@export var speed = 100.0
-@export var jump_fall = -100.0
-
-func _ready() -> void:
-	pass
-#Movement direction influenced by inputs
-func _physics_process(delta: float) -> void:
-	var direction = Vector2.ZERO
-	position += direction * delta
-	if Input.is_action_pressed("move_right"):
-		direction.x += 1.0
-	if Input.is_action_pressed("move_left"):
-		direction.x += -1.0
-	if Input.is_action_just_pressed("jump"):
-		direction.y += 1.0
-
-
-#Encore à ajouter : Le jump
-#	la collision avec les objets
-#	la collision avec les plateformes
-#	rajouter une boucle, un enum ou un signal
-#	créer le niveau et les plateformes
+#Set character movement + physics
+func _physics_process(delta):
+	#Establish the movement left and right of the character in the x axis
+	var direction = Input.get_axis("move_left", "move_right")
+	velocity.x = direction*speed
+	move_and_slide()
+	#set var gravity as control of the velocity in the y axis and clamps it to not go overboard
+	velocity.y = clamp(velocity.y*gravity*delta, -098, 098)
+	

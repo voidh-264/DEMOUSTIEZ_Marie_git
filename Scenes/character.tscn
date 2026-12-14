@@ -1,17 +1,18 @@
-[gd_scene format=3 uid="uid://c6jqh675xh8aa"]
+[gd_scene format=3 uid="uid://dl3ka1tiiuosq"]
 
-[ext_resource type="Script" uid="uid://3ig37jnhht1f" path="res://examen-bipf/Scripts/character.gd" id="1_ybfku"]
+[ext_resource type="Script" uid="uid://beux2oecq5ydm" path="res://examen-bipf/Scripts/character.gd" id="1_ybfku"]
 [ext_resource type="Texture2D" uid="uid://bww1pltfq7ncl" path="res://examen-bipf/Assets/fastForward.png" id="2_4o4fv"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_hqran"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4q1vv"]
+size = Vector2(27, 23)
 
-[node name="Character2D" type="Area2D" unique_id=1407898731]
+[node name="Character" type="CharacterBody2D" unique_id=1027273025]
 script = ExtResource("1_ybfku")
-speed = null
 
-[node name="CharacterSprite2D" type="Sprite2D" parent="." unique_id=1620980082]
-scale = Vector2(0.4, 0.4)
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=797263935]
+scale = Vector2(0.7, 0.7)
 texture = ExtResource("2_4o4fv")
 
-[node name="CharacterCollisionShape2D" type="CollisionShape2D" parent="." unique_id=423536941]
-shape = SubResource("RectangleShape2D_hqran")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=310005541]
+position = Vector2(0.5, 0.5)
+shape = SubResource("RectangleShape2D_4q1vv")
