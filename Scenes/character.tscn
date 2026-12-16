@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dl3ka1tiiuosq"]
 
-[ext_resource type="Script" uid="uid://beux2oecq5ydm" path="res://examen-bipf/Scripts/character.gd" id="1_ybfku"]
-[ext_resource type="Texture2D" uid="uid://bww1pltfq7ncl" path="res://examen-bipf/Assets/fastForward.png" id="2_4o4fv"]
+[ext_resource type="Script" uid="uid://beux2oecq5ydm" path="res://DEMOUSTIEZ_Marie_project/Scripts/character.gd" id="1_ybfku"]
+[ext_resource type="Texture2D" uid="uid://btbqfq7y2tb6" path="res://DEMOUSTIEZ_Marie_project/Assets/fastForward.png" id="2_4coyd"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4q1vv"]
 size = Vector2(16, 13)
@@ -11,7 +11,7 @@ script = ExtResource("1_ybfku")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=797263935]
 scale = Vector2(0.4, 0.4)
-texture = ExtResource("2_4o4fv")
+texture = ExtResource("2_4coyd")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=310005541]
 position = Vector2(0, 0.5)

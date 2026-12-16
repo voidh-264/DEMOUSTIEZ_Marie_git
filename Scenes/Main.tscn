@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dedakhrqqpn1s"]
 
-[ext_resource type="Script" uid="uid://dqba00s446rix" path="res://examen-bipf/Scripts/start.gd" id="1_t5uad"]
-[ext_resource type="Script" uid="uid://6ucg0teryiq8" path="res://examen-bipf/Scripts/quit.gd" id="2_sm2mb"]
+[ext_resource type="Script" uid="uid://dqba00s446rix" path="res://DEMOUSTIEZ_Marie_project/Scripts/start.gd" id="1_t5uad"]
+[ext_resource type="Script" uid="uid://6ucg0teryiq8" path="res://DEMOUSTIEZ_Marie_project/Scripts/quit.gd" id="2_sm2mb"]
 
 [node name="Node2D" type="Node2D" unique_id=1410403766]
 
