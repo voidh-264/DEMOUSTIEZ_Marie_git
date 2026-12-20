@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cn2ra02p6s35i"]
+
+[ext_resource type="Script" uid="uid://7jlu5tj5e4ip" path="res://DEMOUSTIEZ_Marie_project/Scripts/label_score.gd" id="1_ojocn"]
+
+[node name="HUD" type="CanvasLayer" unique_id=412972339]
+
+[node name="Label_Score" type="Label" parent="." unique_id=1042947660]
+offset_left = 20.0
+offset_top = 19.0
+offset_right = 165.0
+offset_bottom = 55.0
+text = "Score = 0"
+resize_font_to_fit = true
+script = ExtResource("1_ojocn")

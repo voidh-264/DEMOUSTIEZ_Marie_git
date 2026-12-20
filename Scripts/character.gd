@@ -1,9 +1,10 @@
 extends CharacterBody2D
+
+@onready var sprite = $Sprite2D
+
 #Set gravity and speed variables and exports them to inspector
 @export var speed = 100
 @export var gravity = 098
-
-@onready var sprite = $Sprite2D
 
 #Set character movement + physics
 func _physics_process(delta):
