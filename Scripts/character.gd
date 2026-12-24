@@ -1,10 +1,26 @@
 extends CharacterBody2D
 
+#gives a class to the node to be able to call it in other scripts
+class_name Player
+
+#call the sprite in the code
 @onready var sprite = $Sprite2D
 
+#gives health
+var health : int = 3
 #Set gravity and speed variables and exports them to inspector
 @export var speed = 100
 @export var gravity = 098
+
+#enum of player state (i'm not sure it's how i'm supposed to do it... ?
+enum CharacterActions {
+	Still,
+	Walking,
+	Jumping 
+}
+var current_action = CharacterActions.Still
+func _process(delta: float) -> void:
+	print(CharacterActions.keys()[current_action])
 
 #Set character movement + physics
 func _physics_process(delta):
@@ -13,7 +29,7 @@ func _physics_process(delta):
 	
 	#character jumps when pressed space
 	if Input.is_action_just_pressed("jump") and is_on_floor():
-		velocity.y = -400
+		velocity.y = -700
 	
 	#character flips depending on direction
 	if direction != 0:
@@ -22,6 +38,26 @@ func _physics_process(delta):
 	#character character movement (goes towards direction with set speed)
 	velocity.x = direction*speed
 	
+	#checks character state
+	if not is_on_floor():
+		current_action = CharacterActions.Jumping
+	elif velocity.x != 0:
+		current_action = CharacterActions.Walking
+	else:
+		current_action = CharacterActions.Still
+	
 	#set var gravity as control of the velocity in the y axis and clamps it to not go overboard
 	velocity.y = clamp(velocity.y+gravity*delta, -098, 098)
 	move_and_slide()
+
+#Set character damage system & update hud
+func take_damage():
+	if health>0 :
+		health-=1
+		get_node("../../HUD").checkHearths()
+	
+
+func isAlive() -> bool :
+	return health>0
+func currrenyHealth() :
+	return health

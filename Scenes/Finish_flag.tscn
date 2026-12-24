@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://b0naud4pg2yba"]
+
+[ext_resource type="Script" uid="uid://cdl0t4c62fejb" path="res://DEMOUSTIEZ_Marie_project/Scripts/finish_flag.gd" id="1_iohdc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8jc6h"]
+
+[node name="Area2D" type="Area2D" unique_id=346184016]
+script = ExtResource("1_iohdc")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=598705405]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1782681308]
+shape = SubResource("RectangleShape2D_8jc6h")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

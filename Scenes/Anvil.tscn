@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bo88rcveo0k8k"]
+
+[ext_resource type="Texture2D" uid="uid://bcstvyw5bfx44" path="res://DEMOUSTIEZ_Marie_project/Assets/cross.png" id="1_28sjw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vd5d5"]
+size = Vector2(32, 32)
+
+[node name="Anvil" type="Area2D" unique_id=2123718624]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=884771573]
+texture = ExtResource("1_28sjw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1726715024]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_vd5d5")

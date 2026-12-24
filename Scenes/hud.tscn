@@ -1,14 +1,40 @@
 [gd_scene format=3 uid="uid://cn2ra02p6s35i"]
 
-[ext_resource type="Script" uid="uid://7jlu5tj5e4ip" path="res://DEMOUSTIEZ_Marie_project/Scripts/label_score.gd" id="1_ojocn"]
+[ext_resource type="Script" uid="uid://7jlu5tj5e4ip" path="res://DEMOUSTIEZ_Marie_project/Scripts/hud_script.gd" id="1_efn7y"]
+[ext_resource type="Texture2D" uid="uid://cnv5tmect58rf" path="res://DEMOUSTIEZ_Marie_project/Assets/power.png" id="2_iyse4"]
 
 [node name="HUD" type="CanvasLayer" unique_id=412972339]
+script = ExtResource("1_efn7y")
+heart_texture = ExtResource("2_iyse4")
 
-[node name="Label_Score" type="Label" parent="." unique_id=1042947660]
+[node name="HBoxContainer2" type="HBoxContainer" parent="." unique_id=1481800615]
+light_mask = 0
+offset_left = 31.0
+offset_top = 70.0
+offset_right = 170.0
+offset_bottom = 110.0
+metadata/_edit_group_ = true
+
+[node name="LabelScore" type="Label" parent="HBoxContainer2" unique_id=1078161298]
+layout_mode = 2
+text = "Score : 0"
+minimum_font_size = 20
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=919346857]
 offset_left = 20.0
 offset_top = 19.0
-offset_right = 165.0
-offset_bottom = 55.0
-text = "Score = 0"
-resize_font_to_fit = true
-script = ExtResource("1_ojocn")
+offset_right = 60.0
+offset_bottom = 59.0
+metadata/_edit_group_ = true
+
+[node name="Heart1" type="TextureRect" parent="HBoxContainer" unique_id=142758875]
+layout_mode = 2
+texture = ExtResource("2_iyse4")
+
+[node name="Heart2" type="TextureRect" parent="HBoxContainer" unique_id=465693998]
+layout_mode = 2
+texture = ExtResource("2_iyse4")
+
+[node name="Heart3" type="TextureRect" parent="HBoxContainer" unique_id=119180411]
+layout_mode = 2
+texture = ExtResource("2_iyse4")

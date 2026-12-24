@@ -1,0 +1,144 @@
+[gd_scene format=3 uid="uid://ce55lfup4i4ra"]
+
+[ext_resource type="PackedScene" uid="uid://dl3ka1tiiuosq" path="res://DEMOUSTIEZ_Marie_project/Scenes/Character.tscn" id="1_haggo"]
+[ext_resource type="PackedScene" uid="uid://dmrqmk7j7elxl" path="res://DEMOUSTIEZ_Marie_project/Scenes/Pickup.tscn" id="2_3jnsl"]
+[ext_resource type="PackedScene" uid="uid://bo88rcveo0k8k" path="res://DEMOUSTIEZ_Marie_project/Scenes/Anvil.tscn" id="3_rvgij"]
+
+[sub_resource type="Gradient" id="Gradient_nskcs"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_nskcs"]
+gradient = SubResource("Gradient_nskcs")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nskcs"]
+size = Vector2(648, 29)
+
+[sub_resource type="Gradient" id="Gradient_ejeyp"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_hc6tf"]
+gradient = SubResource("Gradient_ejeyp")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e6hjv"]
+size = Vector2(59, 13)
+
+[sub_resource type="Gradient" id="Gradient_rvgij"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_rvgij"]
+gradient = SubResource("Gradient_rvgij")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ruaja"]
+size = Vector2(183, 71)
+
+[node name="Level" type="Node2D" unique_id=755564610]
+
+[node name="Walls folder" type="Node" parent="." unique_id=1346635563]
+
+[node name="Ground2D" type="StaticBody2D" parent="Walls folder" unique_id=1658862722]
+position = Vector2(85, 625)
+collision_layer = 8
+collision_mask = 5
+metadata/_edit_group_ = true
+
+[node name="GroundSprite2D" type="Sprite2D" parent="Walls folder/Ground2D" unique_id=359210512]
+position = Vector2(239.00002, 14.500002)
+scale = Vector2(2.5312502, 29.000004)
+texture = SubResource("GradientTexture1D_nskcs")
+
+[node name="GroundCollisionShape2D" type="CollisionShape2D" parent="Walls folder/Ground2D" unique_id=1086968039]
+position = Vector2(239, 14.5)
+shape = SubResource("RectangleShape2D_nskcs")
+
+[node name="Ground2D2" type="StaticBody2D" parent="Walls folder" unique_id=1304853811]
+position = Vector2(0, 62)
+rotation = 1.5707964
+collision_layer = 16
+collision_mask = 9
+metadata/_edit_group_ = true
+
+[node name="GroundCollisionShape2D" type="CollisionShape2D" parent="Walls folder/Ground2D2" unique_id=110932998]
+position = Vector2(239, 14.5)
+shape = SubResource("RectangleShape2D_nskcs")
+
+[node name="Ground2D3" type="StaticBody2D" parent="Walls folder" unique_id=69119076]
+position = Vector2(648, 540)
+rotation = -1.5707964
+collision_layer = 16
+metadata/_edit_group_ = true
+
+[node name="GroundCollisionShape2D" type="CollisionShape2D" parent="Walls folder/Ground2D3" unique_id=130793227]
+position = Vector2(239, 14.5)
+shape = SubResource("RectangleShape2D_nskcs")
+
+[node name="Plateforms folder" type="Node" parent="." unique_id=716156294]
+
+[node name="PlateformStaticBody(TEMP)" type="StaticBody2D" parent="Plateforms folder" unique_id=1206239862]
+position = Vector2(83, 564)
+collision_layer = 4
+metadata/_edit_group_ = true
+metadata/_edit_lock_ = true
+
+[node name="PlateformSprite2D" type="Sprite2D" parent="Plateforms folder/PlateformStaticBody(TEMP)" unique_id=1341000747]
+position = Vector2(19.499998, 16.500011)
+scale = Vector2(0.23046876, 12.999977)
+texture = SubResource("GradientTexture1D_hc6tf")
+metadata/_edit_lock_ = true
+
+[node name="PlateformCollisionShape2D" type="CollisionShape2D" parent="Plateforms folder/PlateformStaticBody(TEMP)" unique_id=94962065]
+position = Vector2(19.5, 16.5)
+shape = SubResource("RectangleShape2D_e6hjv")
+metadata/_edit_group_ = true
+metadata/_edit_lock_ = true
+
+[node name="PlateformStaticBody(TEMP)2" type="StaticBody2D" parent="Plateforms folder" unique_id=475353511]
+position = Vector2(134, 531)
+collision_layer = 4
+metadata/_edit_group_ = true
+
+[node name="PlateformSprite2D" type="Sprite2D" parent="Plateforms folder/PlateformStaticBody(TEMP)2" unique_id=981872988]
+position = Vector2(18.999998, 3.9999733)
+scale = Vector2(0.23046876, 12.999975)
+texture = SubResource("GradientTexture1D_hc6tf")
+
+[node name="PlateformCollisionShape2D" type="CollisionShape2D" parent="Plateforms folder/PlateformStaticBody(TEMP)2" unique_id=552748663]
+position = Vector2(19, 4)
+shape = SubResource("RectangleShape2D_e6hjv")
+metadata/_edit_group_ = true
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Plateforms folder" unique_id=1206569166]
+position = Vector2(82, 566)
+collision_layer = 4
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Plateforms folder/StaticBody2D" unique_id=568524715]
+position = Vector2(474.5, -433.375)
+scale = Vector2(0.7148436, 70.749985)
+texture = SubResource("GradientTexture1D_rvgij")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plateforms folder/StaticBody2D" unique_id=1589944673]
+position = Vector2(474.5, -433.5)
+shape = SubResource("RectangleShape2D_ruaja")
+metadata/_edit_group_ = true
+
+[node name="Character" parent="." unique_id=1027273025 instance=ExtResource("1_haggo")]
+position = Vector2(22, 605)
+collision_mask = 30
+speed = 200
+gravity = 80
+
+[node name="Pickups folder" type="Node" parent="." unique_id=1822144685]
+
+[node name="Pickup" parent="Pickups folder" unique_id=624713180 instance=ExtResource("2_3jnsl")]
+position = Vector2(86, 606)
+scale = Vector2(0.9, 0.9)
+
+[node name="Pickup2" parent="Pickups folder" unique_id=1665983478 instance=ExtResource("2_3jnsl")]
+position = Vector2(172, 514)
+scale = Vector2(0.9, 0.9)
+
+[node name="Anvil" parent="." unique_id=2123718624 instance=ExtResource("3_rvgij")]
+position = Vector2(137, 605)
+scale = Vector2(0.7, 0.7)
+collision_layer = 4
+collision_mask = 9

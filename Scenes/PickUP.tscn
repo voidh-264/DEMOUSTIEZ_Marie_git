@@ -7,6 +7,7 @@
 size = Vector2(32, 29)
 
 [node name="Pickup" type="Area2D" unique_id=624713180]
+collision_layer = 2
 script = ExtResource("1_qbmym")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1622142721]
