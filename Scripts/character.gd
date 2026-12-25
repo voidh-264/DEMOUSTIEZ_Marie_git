@@ -22,6 +22,9 @@ var current_action = CharacterActions.Still
 func _process(delta: float) -> void:
 	print(CharacterActions.keys()[current_action])
 
+#set sounds
+@onready var death_sound: AudioStreamPlayer = $"../Sounds/death_streamplayer"
+
 #Set character movement + physics
 func _physics_process(delta):
 	#Establish character inputs
@@ -54,9 +57,15 @@ func _physics_process(delta):
 func take_damage():
 	if health>0 :
 		health-=1
-		get_node("../../HUD").checkHearths()
+		get_node("Camera2D/HUD").checkHearths()
+	if health<=0:
+		death_sound.play()
+		print("you died !")
+		await death_sound.finished
+		get_tree().reload_current_scene()
 	
 
+#checks current if the character is alive and checks the current health value
 func isAlive() -> bool :
 	return health>0
 func currrenyHealth() :

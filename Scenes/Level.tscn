@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://dl3ka1tiiuosq" path="res://DEMOUSTIEZ_Marie_project/Scenes/Character.tscn" id="1_haggo"]
 [ext_resource type="PackedScene" uid="uid://dmrqmk7j7elxl" path="res://DEMOUSTIEZ_Marie_project/Scenes/Pickup.tscn" id="2_3jnsl"]
 [ext_resource type="PackedScene" uid="uid://bo88rcveo0k8k" path="res://DEMOUSTIEZ_Marie_project/Scenes/Anvil.tscn" id="3_rvgij"]
+[ext_resource type="AudioStream" uid="uid://hh0668dbkrsy" path="res://DEMOUSTIEZ_Marie_project/Assets/Audios/death_sound.mp3" id="4_ruaja"]
 
 [sub_resource type="Gradient" id="Gradient_nskcs"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
@@ -142,3 +143,20 @@ position = Vector2(137, 605)
 scale = Vector2(0.7, 0.7)
 collision_layer = 4
 collision_mask = 9
+
+[node name="Anvil2" parent="." unique_id=301417518 instance=ExtResource("3_rvgij")]
+position = Vector2(172.00002, 605)
+scale = Vector2(0.7, 0.7)
+collision_layer = 4
+collision_mask = 9
+
+[node name="Anvil3" parent="." unique_id=498934412 instance=ExtResource("3_rvgij")]
+position = Vector2(204, 605)
+scale = Vector2(0.7, 0.7)
+collision_layer = 4
+collision_mask = 9
+
+[node name="Sounds" type="Node" parent="." unique_id=1539582068]
+
+[node name="death_streamplayer" type="AudioStreamPlayer" parent="Sounds" unique_id=1530732754]
+stream = ExtResource("4_ruaja")
