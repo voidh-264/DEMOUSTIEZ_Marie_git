@@ -33,4 +33,4 @@ func checkHearths() -> void :
 #add to on screen score when object is picked up
 func update_score(pickup: int):
 	score += pickup
-	label_score.text = "Score:" + str(score)
+	label_score.text = "Score : " + str(score)

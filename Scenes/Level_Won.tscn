@@ -3,26 +3,72 @@
 [ext_resource type="Script" uid="uid://cd68rnsq8wp4b" path="res://DEMOUSTIEZ_Marie_project/Scripts/go_to_main.gd" id="2_mgf78"]
 [ext_resource type="Script" uid="uid://dqba00s446rix" path="res://DEMOUSTIEZ_Marie_project/Scripts/start.gd" id="2_oycs6"]
 
+[sub_resource type="Gradient" id="Gradient_mgf78"]
+offsets = PackedFloat32Array(0, 0.5355932, 1)
+colors = PackedColorArray(0.7825916, 0.8555589, 0.99999887, 1, 0.59760267, 0.8746606, 0.95264715, 1, 0, 0.6499385, 0.6520963, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_oycs6"]
+gradient = SubResource("Gradient_mgf78")
+
 [node name="Level_Won" type="Node2D" unique_id=667187440]
 
-[node name="Label" type="Label" parent="." unique_id=898419588]
-offset_right = 99.0
-offset_bottom = 23.0
-text = "LEVEL WON !"
+[node name="Background" type="Sprite2D" parent="." unique_id=1016178926]
+position = Vector2(326.00003, 324.2117)
+rotation = -1.5707964
+scale = Vector2(2.5335915, 652.96173)
+texture = SubResource("GradientTexture1D_oycs6")
 
-[node name="Button_Reload" type="Button" parent="." unique_id=663675171]
-offset_top = 32.0
-offset_right = 61.0
-offset_bottom = 63.0
+[node name="Label" type="Label" parent="." unique_id=156756804]
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 197.0
+offset_top = 186.0
+offset_right = 460.0
+offset_bottom = 273.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0, 0, 0, 0.5882353)
+theme_override_font_sizes/font_size = 30
+text = "Level Won !
+Thank you for playing"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button_Start" type="Button" parent="." unique_id=236943828]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 214.0
+offset_top = 293.5
+offset_right = 443.0
+offset_bottom = 369.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 26
 text = "Reload"
+icon_alignment = 1
 script = ExtResource("2_oycs6")
 
-[node name="Button_Quit" type="Button" parent="." unique_id=427477434]
-offset_top = 76.0
-offset_right = 46.0
-offset_bottom = 107.0
-text = "Quit"
+[node name="Button_Quit" type="Button" parent="." unique_id=923958536]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 214.0
+offset_top = 379.0
+offset_right = 443.0
+offset_bottom = 432.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 24
+text = "Menu"
 script = ExtResource("2_mgf78")
 
-[connection signal="pressed" from="Button_Reload" to="Button_Reload" method="_on_pressed"]
+[connection signal="pressed" from="Button_Start" to="Button_Start" method="_on_pressed"]
 [connection signal="pressed" from="Button_Quit" to="Button_Quit" method="_on_pressed"]

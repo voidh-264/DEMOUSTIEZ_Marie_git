@@ -1,14 +1,16 @@
 [gd_scene format=3 uid="uid://dww78xgq07mtm"]
 
 [ext_resource type="Script" uid="uid://dvhajxihjr1wx" path="res://DEMOUSTIEZ_Marie_project/Scripts/flag_level_won.gd" id="1_h6qqn"]
-[ext_resource type="Texture2D" uid="uid://cnv5tmect58rf" path="res://DEMOUSTIEZ_Marie_project/Assets/power.png" id="2_uyixn"]
+[ext_resource type="Texture2D" uid="uid://dxw5oy0bhoh3f" path="res://DEMOUSTIEZ_Marie_project/Assets/Textures/portal_orangeParticle.png" id="2_uyixn"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kfr6l"]
+size = Vector2(40, 40)
 
 [node name="FlagArea2D" type="Area2D" unique_id=535025198]
 script = ExtResource("1_h6qqn")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=834938201]
+scale = Vector2(2, 2)
 texture = ExtResource("2_uyixn")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=60432613]

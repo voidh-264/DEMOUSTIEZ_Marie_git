@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://btbqfq7y2tb6"
-path="res://.godot/imported/fastForward.png-8d30a2e5d3694e7e17373dec5f2ddb4b.ctex"
+uid="uid://dxw5oy0bhoh3f"
+path="res://.godot/imported/portal_orangeParticle.png-b9b3aa29d114d6527053550f69db5ee0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://DEMOUSTIEZ_Marie_project/Assets/fastForward.png"
-dest_files=["res://.godot/imported/fastForward.png-8d30a2e5d3694e7e17373dec5f2ddb4b.ctex"]
+source_file="res://DEMOUSTIEZ_Marie_project/Assets/Textures/portal_orangeParticle.png"
+dest_files=["res://.godot/imported/portal_orangeParticle.png-b9b3aa29d114d6527053550f69db5ee0.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cnv5tmect58rf"
-path="res://.godot/imported/power.png-8ad24eecba7e41a92edcebd75c86a48a.ctex"
+uid="uid://c6dv51owxnghh"
+path="res://.godot/imported/ground_grass.png-8799325bf0861f8e97f803887b7bbd11.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://DEMOUSTIEZ_Marie_project/Assets/power.png"
-dest_files=["res://.godot/imported/power.png-8ad24eecba7e41a92edcebd75c86a48a.ctex"]
+source_file="res://DEMOUSTIEZ_Marie_project/Assets/Textures/ground_grass.png"
+dest_files=["res://.godot/imported/ground_grass.png-8799325bf0861f8e97f803887b7bbd11.ctex"]
 
 [params]
 

@@ -1,21 +1,22 @@
 [gd_scene format=3 uid="uid://dl3ka1tiiuosq"]
 
 [ext_resource type="Script" uid="uid://beux2oecq5ydm" path="res://DEMOUSTIEZ_Marie_project/Scripts/character.gd" id="1_ybfku"]
-[ext_resource type="Texture2D" uid="uid://btbqfq7y2tb6" path="res://DEMOUSTIEZ_Marie_project/Assets/fastForward.png" id="2_4coyd"]
+[ext_resource type="Texture2D" uid="uid://cj0eqknwec48f" path="res://DEMOUSTIEZ_Marie_project/Assets/Textures/bunny2_walk1.png" id="2_8sapm"]
 [ext_resource type="PackedScene" uid="uid://cn2ra02p6s35i" path="res://DEMOUSTIEZ_Marie_project/Scenes/HUD.tscn" id="3_8sapm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4q1vv"]
-size = Vector2(38, 32)
+size = Vector2(24, 35)
 
 [node name="Character" type="CharacterBody2D" unique_id=1027273025]
 collision_mask = 6
 script = ExtResource("1_ybfku")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=797263935]
-texture = ExtResource("2_4coyd")
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_8sapm")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=310005541]
-position = Vector2(1, 1)
+position = Vector2(0, 2.5)
 shape = SubResource("RectangleShape2D_4q1vv")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1556793708]

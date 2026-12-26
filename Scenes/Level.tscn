@@ -3,40 +3,42 @@
 [ext_resource type="Script" uid="uid://dti4fok3a6bpo" path="res://DEMOUSTIEZ_Marie_project/Scripts/ground_death.gd" id="1_8rcxg"]
 [ext_resource type="PackedScene" uid="uid://dl3ka1tiiuosq" path="res://DEMOUSTIEZ_Marie_project/Scenes/Character.tscn" id="1_haggo"]
 [ext_resource type="PackedScene" uid="uid://dmrqmk7j7elxl" path="res://DEMOUSTIEZ_Marie_project/Scenes/Pickup.tscn" id="2_3jnsl"]
+[ext_resource type="Texture2D" uid="uid://c6dv51owxnghh" path="res://DEMOUSTIEZ_Marie_project/Assets/Textures/ground_grass.png" id="2_6kas3"]
+[ext_resource type="Texture2D" uid="uid://cwyfm2mcn3txl" path="res://DEMOUSTIEZ_Marie_project/Assets/Textures/ground_grass_small.png" id="3_6kas3"]
 [ext_resource type="AudioStream" uid="uid://hh0668dbkrsy" path="res://DEMOUSTIEZ_Marie_project/Assets/Audios/death_sound.mp3" id="4_ruaja"]
 [ext_resource type="AudioStream" uid="uid://c3f14prc3a3g1" path="res://DEMOUSTIEZ_Marie_project/Assets/Audios/bonk_sound.mp3" id="5_emh17"]
 [ext_resource type="AudioStream" uid="uid://dbshnpe0toiy3" path="res://DEMOUSTIEZ_Marie_project/Assets/Audios/pickup_sound.mp3" id="5_pahoa"]
 [ext_resource type="PackedScene" uid="uid://dww78xgq07mtm" path="res://DEMOUSTIEZ_Marie_project/Scenes/Flag_Level_Won.tscn" id="6_w4lfm"]
 [ext_resource type="PackedScene" uid="uid://csh2hkbpj3uec" path="res://DEMOUSTIEZ_Marie_project/Scenes/Spawner_Anvil.tscn" id="7_8rcxg"]
+[ext_resource type="AudioStream" uid="uid://b72xw1601ctow" path="res://DEMOUSTIEZ_Marie_project/Assets/Audios/win_sound.mp3" id="9_uvyip"]
 
-[sub_resource type="Gradient" id="Gradient_nskcs"]
-colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+[sub_resource type="Gradient" id="Gradient_6kas3"]
+offsets = PackedFloat32Array(0, 0.5355932, 1)
+colors = PackedColorArray(0.7825916, 0.8555589, 0.99999887, 1, 0.59760267, 0.8746606, 0.95264715, 1, 0, 0.6499385, 0.6520963, 1)
 
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_nskcs"]
-gradient = SubResource("Gradient_nskcs")
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_6kas3"]
+gradient = SubResource("Gradient_6kas3")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nskcs"]
 size = Vector2(648, 29)
 
-[sub_resource type="Gradient" id="Gradient_ejeyp"]
-colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_hc6tf"]
-gradient = SubResource("Gradient_ejeyp")
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e6hjv"]
-size = Vector2(59, 13)
-
-[sub_resource type="Gradient" id="Gradient_rvgij"]
-colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_rvgij"]
-gradient = SubResource("Gradient_rvgij")
+size = Vector2(76, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ruaja"]
-size = Vector2(183, 71)
+size = Vector2(217, 55)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uvyip"]
+size = Vector2(40, 20)
 
 [node name="Level" type="Node2D" unique_id=755564610]
+
+[node name="Background" type="Sprite2D" parent="." unique_id=376886291]
+position = Vector2(326.00003, 314.00003)
+rotation = -1.5707964
+scale = Vector2(2.5274327, 652.96173)
+texture = SubResource("GradientTexture1D_6kas3")
+metadata/_edit_lock_ = true
 
 [node name="Walls folder" type="Node" parent="." unique_id=1346635563]
 
@@ -45,12 +47,11 @@ position = Vector2(85, 625)
 collision_layer = 8
 collision_mask = 5
 script = ExtResource("1_8rcxg")
-metadata/_edit_group_ = true
 
 [node name="GroundSprite2D" type="Sprite2D" parent="Walls folder/Ground2D" unique_id=359210512]
-position = Vector2(239.00002, 14.500002)
-scale = Vector2(2.5312502, 29.000004)
-texture = SubResource("GradientTexture1D_nskcs")
+position = Vector2(252, 47)
+scale = Vector2(1.8526316, 1)
+texture = ExtResource("2_6kas3")
 
 [node name="GroundCollisionShape2D" type="CollisionShape2D" parent="Walls folder/Ground2D" unique_id=1086968039]
 position = Vector2(239, 14.5)
@@ -77,85 +78,438 @@ metadata/_edit_group_ = true
 position = Vector2(239, 14.5)
 shape = SubResource("RectangleShape2D_nskcs")
 
-[node name="Plateforms folder" type="Node" parent="." unique_id=716156294]
+[node name="Normal Plateforms folder" type="Node" parent="." unique_id=716156294]
 
-[node name="PlateformStaticBody(TEMP)" type="StaticBody2D" parent="Plateforms folder" unique_id=1206239862]
-position = Vector2(83, 564)
+[node name="PlateformStaticBody(TEMP)" type="StaticBody2D" parent="Normal Plateforms folder" unique_id=1206239862]
+position = Vector2(83, 551)
 collision_layer = 4
 metadata/_edit_group_ = true
-metadata/_edit_lock_ = true
 
-[node name="PlateformSprite2D" type="Sprite2D" parent="Plateforms folder/PlateformStaticBody(TEMP)" unique_id=1341000747]
+[node name="PlateformSprite2D" type="Sprite2D" parent="Normal Plateforms folder/PlateformStaticBody(TEMP)" unique_id=1341000747]
 position = Vector2(19.499998, 16.500011)
-scale = Vector2(0.23046876, 12.999977)
-texture = SubResource("GradientTexture1D_hc6tf")
-metadata/_edit_lock_ = true
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_6kas3")
 
-[node name="PlateformCollisionShape2D" type="CollisionShape2D" parent="Plateforms folder/PlateformStaticBody(TEMP)" unique_id=94962065]
-position = Vector2(19.5, 16.5)
+[node name="PlateformCollisionShape2D" type="CollisionShape2D" parent="Normal Plateforms folder/PlateformStaticBody(TEMP)" unique_id=94962065]
+position = Vector2(20, 15)
 shape = SubResource("RectangleShape2D_e6hjv")
-metadata/_edit_group_ = true
-metadata/_edit_lock_ = true
 
-[node name="PlateformStaticBody(TEMP)2" type="StaticBody2D" parent="Plateforms folder" unique_id=475353511]
-position = Vector2(134, 531)
+[node name="PlateformStaticBody(TEMP)2" type="StaticBody2D" parent="Normal Plateforms folder" unique_id=475353511]
+position = Vector2(134, 467)
 collision_layer = 4
 metadata/_edit_group_ = true
 
-[node name="PlateformSprite2D" type="Sprite2D" parent="Plateforms folder/PlateformStaticBody(TEMP)2" unique_id=981872988]
+[node name="PlateformSprite2D" type="Sprite2D" parent="Normal Plateforms folder/PlateformStaticBody(TEMP)2" unique_id=981872988]
 position = Vector2(18.999998, 3.9999733)
-scale = Vector2(0.23046876, 12.999975)
-texture = SubResource("GradientTexture1D_hc6tf")
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_6kas3")
 
-[node name="PlateformCollisionShape2D" type="CollisionShape2D" parent="Plateforms folder/PlateformStaticBody(TEMP)2" unique_id=552748663]
+[node name="PlateformCollisionShape2D" type="CollisionShape2D" parent="Normal Plateforms folder/PlateformStaticBody(TEMP)2" unique_id=552748663]
 position = Vector2(19, 4)
 shape = SubResource("RectangleShape2D_e6hjv")
-metadata/_edit_group_ = true
 
-[node name="StaticBody2D" type="StaticBody2D" parent="Plateforms folder" unique_id=1206569166]
-position = Vector2(82, 566)
+[node name="PlateformStaticBody(TEMP)4" type="StaticBody2D" parent="Normal Plateforms folder" unique_id=166276932]
+position = Vector2(232, 374)
 collision_layer = 4
 metadata/_edit_group_ = true
 
-[node name="Sprite2D" type="Sprite2D" parent="Plateforms folder/StaticBody2D" unique_id=568524715]
-position = Vector2(474.5, -433.375)
-scale = Vector2(0.7148436, 70.749985)
-texture = SubResource("GradientTexture1D_rvgij")
+[node name="PlateformSprite2D" type="Sprite2D" parent="Normal Plateforms folder/PlateformStaticBody(TEMP)4" unique_id=847716793]
+position = Vector2(18.999998, 3.9999733)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_6kas3")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Plateforms folder/StaticBody2D" unique_id=1589944673]
-position = Vector2(474.5, -433.5)
-shape = SubResource("RectangleShape2D_ruaja")
+[node name="PlateformCollisionShape2D" type="CollisionShape2D" parent="Normal Plateforms folder/PlateformStaticBody(TEMP)4" unique_id=2119197749]
+position = Vector2(19, 4)
+shape = SubResource("RectangleShape2D_e6hjv")
+
+[node name="PlateformStaticBody(TEMP)8" type="StaticBody2D" parent="Normal Plateforms folder" unique_id=1150584449]
+position = Vector2(129, 302)
+collision_layer = 4
 metadata/_edit_group_ = true
 
+[node name="PlateformSprite2D" type="Sprite2D" parent="Normal Plateforms folder/PlateformStaticBody(TEMP)8" unique_id=1832573608]
+position = Vector2(18.999998, 3.9999733)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_6kas3")
+
+[node name="PlateformCollisionShape2D" type="CollisionShape2D" parent="Normal Plateforms folder/PlateformStaticBody(TEMP)8" unique_id=608798606]
+position = Vector2(19, 4)
+shape = SubResource("RectangleShape2D_e6hjv")
+
+[node name="PlateformStaticBody(TEMP)7" type="StaticBody2D" parent="Normal Plateforms folder" unique_id=1460422069]
+position = Vector2(346, 366)
+collision_layer = 4
+metadata/_edit_group_ = true
+
+[node name="PlateformSprite2D" type="Sprite2D" parent="Normal Plateforms folder/PlateformStaticBody(TEMP)7" unique_id=459157616]
+position = Vector2(18.999998, 3.9999733)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_6kas3")
+
+[node name="PlateformCollisionShape2D" type="CollisionShape2D" parent="Normal Plateforms folder/PlateformStaticBody(TEMP)7" unique_id=1035943157]
+position = Vector2(19, 4)
+shape = SubResource("RectangleShape2D_e6hjv")
+
+[node name="PlateformStaticBody(TEMP)14" type="StaticBody2D" parent="Normal Plateforms folder" unique_id=1872569206]
+position = Vector2(47, 287)
+collision_layer = 4
+metadata/_edit_group_ = true
+
+[node name="PlateformSprite2D" type="Sprite2D" parent="Normal Plateforms folder/PlateformStaticBody(TEMP)14" unique_id=861980726]
+position = Vector2(18.999998, 3.9999733)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_6kas3")
+
+[node name="PlateformCollisionShape2D" type="CollisionShape2D" parent="Normal Plateforms folder/PlateformStaticBody(TEMP)14" unique_id=364263024]
+position = Vector2(19, 4)
+shape = SubResource("RectangleShape2D_e6hjv")
+
+[node name="PlateformStaticBody(TEMP)13" type="StaticBody2D" parent="Normal Plateforms folder" unique_id=19909696]
+position = Vector2(419, 308)
+collision_layer = 4
+metadata/_edit_group_ = true
+
+[node name="PlateformSprite2D" type="Sprite2D" parent="Normal Plateforms folder/PlateformStaticBody(TEMP)13" unique_id=1751581023]
+position = Vector2(18.999998, 3.9999733)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_6kas3")
+
+[node name="PlateformCollisionShape2D" type="CollisionShape2D" parent="Normal Plateforms folder/PlateformStaticBody(TEMP)13" unique_id=2101868852]
+position = Vector2(19, 4)
+shape = SubResource("RectangleShape2D_e6hjv")
+
+[node name="PlateformStaticBody(TEMP)12" type="StaticBody2D" parent="Normal Plateforms folder" unique_id=2112811790]
+position = Vector2(461, 442)
+collision_layer = 4
+metadata/_edit_group_ = true
+
+[node name="PlateformSprite2D" type="Sprite2D" parent="Normal Plateforms folder/PlateformStaticBody(TEMP)12" unique_id=63814532]
+position = Vector2(18.999998, 3.9999733)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_6kas3")
+
+[node name="PlateformCollisionShape2D" type="CollisionShape2D" parent="Normal Plateforms folder/PlateformStaticBody(TEMP)12" unique_id=1827071491]
+position = Vector2(19, 4)
+shape = SubResource("RectangleShape2D_e6hjv")
+
+[node name="PlateformStaticBody(TEMP)11" type="StaticBody2D" parent="Normal Plateforms folder" unique_id=354411257]
+position = Vector2(523, 252)
+collision_layer = 4
+metadata/_edit_group_ = true
+
+[node name="PlateformSprite2D" type="Sprite2D" parent="Normal Plateforms folder/PlateformStaticBody(TEMP)11" unique_id=404109462]
+position = Vector2(18.999998, 3.9999733)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_6kas3")
+
+[node name="PlateformCollisionShape2D" type="CollisionShape2D" parent="Normal Plateforms folder/PlateformStaticBody(TEMP)11" unique_id=139059954]
+position = Vector2(19, 4)
+shape = SubResource("RectangleShape2D_e6hjv")
+
+[node name="PlateformStaticBody(TEMP)10" type="StaticBody2D" parent="Normal Plateforms folder" unique_id=189001981]
+position = Vector2(274, 55)
+collision_layer = 4
+metadata/_edit_group_ = true
+
+[node name="PlateformSprite2D" type="Sprite2D" parent="Normal Plateforms folder/PlateformStaticBody(TEMP)10" unique_id=1988145009]
+position = Vector2(18.999998, 3.9999733)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_6kas3")
+
+[node name="PlateformCollisionShape2D" type="CollisionShape2D" parent="Normal Plateforms folder/PlateformStaticBody(TEMP)10" unique_id=165304226]
+position = Vector2(19, 4)
+shape = SubResource("RectangleShape2D_e6hjv")
+
+[node name="PlateformStaticBody(TEMP)9" type="StaticBody2D" parent="Normal Plateforms folder" unique_id=157724362]
+position = Vector2(383, 202)
+collision_layer = 4
+metadata/_edit_group_ = true
+
+[node name="PlateformSprite2D" type="Sprite2D" parent="Normal Plateforms folder/PlateformStaticBody(TEMP)9" unique_id=632573322]
+position = Vector2(18.999998, 3.9999733)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_6kas3")
+
+[node name="PlateformCollisionShape2D" type="CollisionShape2D" parent="Normal Plateforms folder/PlateformStaticBody(TEMP)9" unique_id=1922399944]
+position = Vector2(19, 4)
+shape = SubResource("RectangleShape2D_e6hjv")
+
+[node name="PlateformStaticBody(TEMP)15" type="StaticBody2D" parent="Normal Plateforms folder" unique_id=677066669]
+position = Vector2(224, 129)
+collision_layer = 4
+metadata/_edit_group_ = true
+
+[node name="PlateformSprite2D" type="Sprite2D" parent="Normal Plateforms folder/PlateformStaticBody(TEMP)15" unique_id=1134968023]
+position = Vector2(18.999998, 3.9999733)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_6kas3")
+
+[node name="PlateformCollisionShape2D" type="CollisionShape2D" parent="Normal Plateforms folder/PlateformStaticBody(TEMP)15" unique_id=540976521]
+position = Vector2(19, 4)
+shape = SubResource("RectangleShape2D_e6hjv")
+
+[node name="PlateformStaticBody(TEMP)6" type="StaticBody2D" parent="Normal Plateforms folder" unique_id=1799791492]
+position = Vector2(38, 436)
+collision_layer = 4
+metadata/_edit_group_ = true
+
+[node name="PlateformSprite2D" type="Sprite2D" parent="Normal Plateforms folder/PlateformStaticBody(TEMP)6" unique_id=1479226447]
+position = Vector2(18.999998, 3.9999733)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_6kas3")
+
+[node name="PlateformCollisionShape2D" type="CollisionShape2D" parent="Normal Plateforms folder/PlateformStaticBody(TEMP)6" unique_id=1930535419]
+position = Vector2(19, 4)
+shape = SubResource("RectangleShape2D_e6hjv")
+
+[node name="PlateformStaticBody(TEMP)5" type="StaticBody2D" parent="Normal Plateforms folder" unique_id=2035799125]
+position = Vector2(142, 384)
+collision_layer = 4
+metadata/_edit_group_ = true
+
+[node name="PlateformSprite2D" type="Sprite2D" parent="Normal Plateforms folder/PlateformStaticBody(TEMP)5" unique_id=568800482]
+position = Vector2(18.999998, 3.9999733)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_6kas3")
+
+[node name="PlateformCollisionShape2D" type="CollisionShape2D" parent="Normal Plateforms folder/PlateformStaticBody(TEMP)5" unique_id=1292635355]
+position = Vector2(19, 4)
+shape = SubResource("RectangleShape2D_e6hjv")
+
+[node name="PlateformStaticBody(TEMP)3" type="StaticBody2D" parent="Normal Plateforms folder" unique_id=1940425444]
+position = Vector2(217, 521)
+collision_layer = 4
+metadata/_edit_group_ = true
+
+[node name="PlateformSprite2D" type="Sprite2D" parent="Normal Plateforms folder/PlateformStaticBody(TEMP)3" unique_id=1033120112]
+position = Vector2(18.999998, 3.9999733)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_6kas3")
+
+[node name="PlateformCollisionShape2D" type="CollisionShape2D" parent="Normal Plateforms folder/PlateformStaticBody(TEMP)3" unique_id=1167138840]
+position = Vector2(19, 4)
+shape = SubResource("RectangleShape2D_e6hjv")
+
+[node name="BIGPlateformStaticBody" type="StaticBody2D" parent="Normal Plateforms folder" unique_id=1206569166]
+position = Vector2(22, 577)
+collision_layer = 4
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Normal Plateforms folder/BIGPlateformStaticBody" unique_id=568524715]
+position = Vector2(517.75, -443.4875)
+scale = Vector2(0.57236844, 0.5848405)
+texture = ExtResource("2_6kas3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Normal Plateforms folder/BIGPlateformStaticBody" unique_id=1589944673]
+position = Vector2(517.5, -443.5)
+shape = SubResource("RectangleShape2D_ruaja")
+
+[node name="Small plateforms folder" type="Node" parent="." unique_id=721124088]
+
+[node name="SmallPlatformStaticBody" type="StaticBody2D" parent="Small plateforms folder" unique_id=580092528]
+position = Vector2(313, 522)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Small plateforms folder/SmallPlatformStaticBody" unique_id=593404429]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("3_6kas3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Small plateforms folder/SmallPlatformStaticBody" unique_id=1645994024]
+shape = SubResource("RectangleShape2D_uvyip")
+
+[node name="SmallPlatformStaticBody8" type="StaticBody2D" parent="Small plateforms folder" unique_id=111096346]
+position = Vector2(306, 318)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Small plateforms folder/SmallPlatformStaticBody8" unique_id=1038967851]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("3_6kas3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Small plateforms folder/SmallPlatformStaticBody8" unique_id=1706331080]
+shape = SubResource("RectangleShape2D_uvyip")
+
+[node name="SmallPlatformStaticBody6" type="StaticBody2D" parent="Small plateforms folder" unique_id=1293600098]
+position = Vector2(566, 499)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Small plateforms folder/SmallPlatformStaticBody6" unique_id=349050838]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("3_6kas3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Small plateforms folder/SmallPlatformStaticBody6" unique_id=1567095409]
+shape = SubResource("RectangleShape2D_uvyip")
+
+[node name="SmallPlatformStaticBody2" type="StaticBody2D" parent="Small plateforms folder" unique_id=554395964]
+position = Vector2(359, 500)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Small plateforms folder/SmallPlatformStaticBody2" unique_id=578162151]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("3_6kas3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Small plateforms folder/SmallPlatformStaticBody2" unique_id=1246250946]
+shape = SubResource("RectangleShape2D_uvyip")
+
+[node name="SmallPlatformStaticBody9" type="StaticBody2D" parent="Small plateforms folder" unique_id=199241045]
+position = Vector2(325, 228)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Small plateforms folder/SmallPlatformStaticBody9" unique_id=1178124176]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("3_6kas3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Small plateforms folder/SmallPlatformStaticBody9" unique_id=1631205752]
+shape = SubResource("RectangleShape2D_uvyip")
+
+[node name="SmallPlatformStaticBody3" type="StaticBody2D" parent="Small plateforms folder" unique_id=690461625]
+position = Vector2(411, 469)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Small plateforms folder/SmallPlatformStaticBody3" unique_id=1653746233]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("3_6kas3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Small plateforms folder/SmallPlatformStaticBody3" unique_id=717339339]
+shape = SubResource("RectangleShape2D_uvyip")
+
+[node name="SmallPlatformStaticBody7" type="StaticBody2D" parent="Small plateforms folder" unique_id=1838270817]
+position = Vector2(281, 239)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Small plateforms folder/SmallPlatformStaticBody7" unique_id=1099121622]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("3_6kas3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Small plateforms folder/SmallPlatformStaticBody7" unique_id=1831528775]
+shape = SubResource("RectangleShape2D_uvyip")
+
+[node name="SmallPlatformStaticBody10" type="StaticBody2D" parent="Small plateforms folder" unique_id=939537516]
+position = Vector2(302, 144)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Small plateforms folder/SmallPlatformStaticBody10" unique_id=1440746847]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("3_6kas3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Small plateforms folder/SmallPlatformStaticBody10" unique_id=945824904]
+shape = SubResource("RectangleShape2D_uvyip")
+
+[node name="SmallPlatformStaticBody11" type="StaticBody2D" parent="Small plateforms folder" unique_id=122979561]
+position = Vector2(399, 126)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Small plateforms folder/SmallPlatformStaticBody11" unique_id=1482310382]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("3_6kas3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Small plateforms folder/SmallPlatformStaticBody11" unique_id=2054363625]
+shape = SubResource("RectangleShape2D_uvyip")
+
+[node name="SmallPlatformStaticBody4" type="StaticBody2D" parent="Small plateforms folder" unique_id=1959901243]
+position = Vector2(531, 362)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Small plateforms folder/SmallPlatformStaticBody4" unique_id=1241006308]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("3_6kas3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Small plateforms folder/SmallPlatformStaticBody4" unique_id=1743337991]
+shape = SubResource("RectangleShape2D_uvyip")
+
+[node name="SmallPlatformStaticBody5" type="StaticBody2D" parent="Small plateforms folder" unique_id=107109782]
+position = Vector2(619, 425)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Small plateforms folder/SmallPlatformStaticBody5" unique_id=130493341]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("3_6kas3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Small plateforms folder/SmallPlatformStaticBody5" unique_id=222922194]
+shape = SubResource("RectangleShape2D_uvyip")
+
 [node name="Character" parent="." unique_id=1027273025 instance=ExtResource("1_haggo")]
-position = Vector2(22, 605)
-collision_mask = 30
-speed = 200
-gravity = 80
+position = Vector2(15, 604)
+collision_mask = 31
+speed = 250
+gravity = 60
 
 [node name="Pickups folder" type="Node" parent="." unique_id=1822144685]
 
 [node name="Pickup" parent="Pickups folder" unique_id=624713180 instance=ExtResource("2_3jnsl")]
-position = Vector2(110, 559)
+position = Vector2(97.00001, 544)
+scale = Vector2(0.9, 0.9)
+
+[node name="Pickup12" parent="Pickups folder" unique_id=954024128 instance=ExtResource("2_3jnsl")]
+position = Vector2(524, 87)
+scale = Vector2(0.9, 0.9)
+
+[node name="Pickup13" parent="Pickups folder" unique_id=1135118774 instance=ExtResource("2_3jnsl")]
+position = Vector2(444, 86)
 scale = Vector2(0.9, 0.9)
 
 [node name="Pickup2" parent="Pickups folder" unique_id=1665983478 instance=ExtResource("2_3jnsl")]
-position = Vector2(172, 514)
+position = Vector2(231.00002, 477)
+scale = Vector2(0.9, 0.9)
+
+[node name="Pickup7" parent="Pickups folder" unique_id=1334820638 instance=ExtResource("2_3jnsl")]
+position = Vector2(564, 231.00002)
+scale = Vector2(0.9, 0.9)
+
+[node name="Pickup6" parent="Pickups folder" unique_id=1511716919 instance=ExtResource("2_3jnsl")]
+position = Vector2(504, 417)
+scale = Vector2(0.9, 0.9)
+
+[node name="Pickup5" parent="Pickups folder" unique_id=57753012 instance=ExtResource("2_3jnsl")]
+position = Vector2(306, 354)
+scale = Vector2(0.9, 0.9)
+
+[node name="Pickup8" parent="Pickups folder" unique_id=1680965705 instance=ExtResource("2_3jnsl")]
+position = Vector2(251, 32)
+scale = Vector2(0.9, 0.9)
+
+[node name="Pickup10" parent="Pickups folder" unique_id=236891060 instance=ExtResource("2_3jnsl")]
+position = Vector2(379, 179)
+scale = Vector2(0.9, 0.9)
+
+[node name="Pickup11" parent="Pickups folder" unique_id=123201405 instance=ExtResource("2_3jnsl")]
+position = Vector2(217, 108.00001)
+scale = Vector2(0.9, 0.9)
+
+[node name="Pickup9" parent="Pickups folder" unique_id=2106531858 instance=ExtResource("2_3jnsl")]
+position = Vector2(38, 265)
+scale = Vector2(0.9, 0.9)
+
+[node name="Pickup3" parent="Pickups folder" unique_id=1323887912 instance=ExtResource("2_3jnsl")]
+position = Vector2(122, 363)
+scale = Vector2(0.9, 0.9)
+
+[node name="Pickup4" parent="Pickups folder" unique_id=1815268329 instance=ExtResource("2_3jnsl")]
+position = Vector2(83, 412)
 scale = Vector2(0.9, 0.9)
 
 [node name="Sounds" type="Node" parent="." unique_id=1539582068]
 
 [node name="death_streamplayer" type="AudioStreamPlayer" parent="Sounds" unique_id=1530732754]
 stream = ExtResource("4_ruaja")
+volume_db = -10.0
 
 [node name="bonk_streamplayer" type="AudioStreamPlayer" parent="Sounds" unique_id=483888163]
 stream = ExtResource("5_emh17")
+volume_db = -20.0
 
 [node name="pickup_streamplayer" type="AudioStreamPlayer" parent="Sounds" unique_id=680301753]
 stream = ExtResource("5_pahoa")
+volume_db = -10.0
+
+[node name="win_streamplayer" type="AudioStreamPlayer" parent="Sounds" unique_id=1028635240]
+stream = ExtResource("9_uvyip")
 
 [node name="FlagArea2D" parent="." unique_id=535025198 instance=ExtResource("6_w4lfm")]
 position = Vector2(573, 79)
+metadata/_edit_group_ = true
+
+[node name="FlagArea2D2" parent="." unique_id=1096215466 instance=ExtResource("6_w4lfm")]
+position = Vector2(573, 597)
 metadata/_edit_group_ = true
 
 [node name="Spawner_Anvil" parent="." unique_id=59037294 instance=ExtResource("7_8rcxg")]

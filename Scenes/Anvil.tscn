@@ -1,19 +1,20 @@
 [gd_scene format=3 uid="uid://bo88rcveo0k8k"]
 
 [ext_resource type="Script" uid="uid://wofabhu6ksok" path="res://DEMOUSTIEZ_Marie_project/Scripts/anvil.gd" id="1_01dqo"]
-[ext_resource type="Texture2D" uid="uid://bcstvyw5bfx44" path="res://DEMOUSTIEZ_Marie_project/Assets/cross.png" id="1_28sjw"]
+[ext_resource type="Texture2D" uid="uid://dg0djsk16df8v" path="res://DEMOUSTIEZ_Marie_project/Assets/Textures/spikeBall_2.png" id="2_01dqo"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vd5d5"]
-size = Vector2(32, 32)
+size = Vector2(37, 35)
 
 [node name="Anvil" type="Area2D" unique_id=2123718624]
 script = ExtResource("1_01dqo")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=884771573]
-texture = ExtResource("1_28sjw")
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_01dqo")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1726715024]
-position = Vector2(0, 1)
+position = Vector2(-0.5, -0.5)
 shape = SubResource("RectangleShape2D_vd5d5")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

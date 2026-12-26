@@ -1,22 +1,23 @@
 [gd_scene format=3 uid="uid://cn2ra02p6s35i"]
 
 [ext_resource type="Script" uid="uid://7jlu5tj5e4ip" path="res://DEMOUSTIEZ_Marie_project/Scripts/hud_script.gd" id="1_efn7y"]
-[ext_resource type="Texture2D" uid="uid://cnv5tmect58rf" path="res://DEMOUSTIEZ_Marie_project/Assets/power.png" id="2_iyse4"]
+[ext_resource type="Texture2D" uid="uid://xg4hg2bmyi8f" path="res://DEMOUSTIEZ_Marie_project/Assets/Textures/lifes.png" id="3_5w7s5"]
 
 [node name="HUD" type="CanvasLayer" unique_id=412972339]
 script = ExtResource("1_efn7y")
-heart_texture = ExtResource("2_iyse4")
+heart_texture = ExtResource("3_5w7s5")
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="." unique_id=1481800615]
 light_mask = 0
-offset_left = 31.0
-offset_top = 70.0
-offset_right = 170.0
-offset_bottom = 110.0
+offset_left = 28.0
+offset_top = 95.0
+offset_right = 167.0
+offset_bottom = 135.0
 metadata/_edit_group_ = true
 
 [node name="LabelScore" type="Label" parent="HBoxContainer2" unique_id=1078161298]
 layout_mode = 2
+theme_override_font_sizes/font_size = 37
 text = "Score : 0"
 minimum_font_size = 20
 
@@ -29,12 +30,12 @@ metadata/_edit_group_ = true
 
 [node name="Heart1" type="TextureRect" parent="HBoxContainer" unique_id=142758875]
 layout_mode = 2
-texture = ExtResource("2_iyse4")
+texture = ExtResource("3_5w7s5")
 
 [node name="Heart2" type="TextureRect" parent="HBoxContainer" unique_id=465693998]
 layout_mode = 2
-texture = ExtResource("2_iyse4")
+texture = ExtResource("3_5w7s5")
 
 [node name="Heart3" type="TextureRect" parent="HBoxContainer" unique_id=119180411]
 layout_mode = 2
-texture = ExtResource("2_iyse4")
+texture = ExtResource("3_5w7s5")

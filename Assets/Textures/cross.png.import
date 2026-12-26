@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bcstvyw5bfx44"
-path="res://.godot/imported/cross.png-18d3d7ed1a00dce24131e155d02bcf5e.ctex"
+path="res://.godot/imported/cross.png-ed1e68333dc66ac2b7eadb25fff416fd.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://DEMOUSTIEZ_Marie_project/Assets/cross.png"
-dest_files=["res://.godot/imported/cross.png-18d3d7ed1a00dce24131e155d02bcf5e.ctex"]
+source_file="res://DEMOUSTIEZ_Marie_project/Assets/Textures/cross.png"
+dest_files=["res://.godot/imported/cross.png-ed1e68333dc66ac2b7eadb25fff416fd.ctex"]
 
 [params]
 

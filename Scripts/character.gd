@@ -26,6 +26,7 @@ func change_action(new_action : CharacterActions):
 
 #set sounds
 @onready var death_sound: AudioStreamPlayer = $"../Sounds/death_streamplayer"
+@onready var bonk_sound: AudioStreamPlayer = $"../Sounds/bonk_streamplayer"
 
 #Set character movement + physics
 func _physics_process(delta):
@@ -34,7 +35,7 @@ func _physics_process(delta):
 	
 	#character jumps when pressed space
 	if Input.is_action_just_pressed("jump") and is_on_floor():
-		velocity.y = -700
+		velocity.y = -1000
 	
 	#character flips depending on direction
 	if direction != 0:
@@ -59,6 +60,7 @@ func _physics_process(delta):
 func take_damage():
 	if health>0 :
 		health-=1
+		bonk_sound.play()
 		get_node("Camera2D/HUD").checkHearths()
 	if health<=0:
 		death_sound.play()

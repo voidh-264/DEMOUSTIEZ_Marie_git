@@ -3,24 +3,70 @@
 [ext_resource type="Script" uid="uid://dqba00s446rix" path="res://DEMOUSTIEZ_Marie_project/Scripts/start.gd" id="1_t5uad"]
 [ext_resource type="Script" uid="uid://6ucg0teryiq8" path="res://DEMOUSTIEZ_Marie_project/Scripts/quit.gd" id="2_sm2mb"]
 
+[sub_resource type="Gradient" id="Gradient_3e14g"]
+offsets = PackedFloat32Array(0, 0.5355932, 1)
+colors = PackedColorArray(0.7825916, 0.8555589, 0.99999887, 1, 0.59760267, 0.8746606, 0.95264715, 1, 0, 0.6499385, 0.6520963, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_flxpc"]
+gradient = SubResource("Gradient_3e14g")
+
 [node name="Node2D" type="Node2D" unique_id=1410403766]
 
+[node name="Background" type="Sprite2D" parent="." unique_id=1822247011]
+position = Vector2(326.8245, 324.38763)
+rotation = -1.5707964
+scale = Vector2(2.543766, 654.2744)
+texture = SubResource("GradientTexture1D_flxpc")
+
 [node name="Label" type="Label" parent="." unique_id=1219633405]
-offset_right = 40.0
-offset_bottom = 23.0
-text = "EXAMEN BIPF"
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 197.0
+offset_top = 186.0
+offset_right = 460.0
+offset_bottom = 273.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0, 0, 0, 0.5882353)
+theme_override_font_sizes/font_size = 30
+text = "Demoustiez Marie
+EXAMEN BIPF"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Button_Start" type="Button" parent="." unique_id=93939900]
-offset_top = 32.0
-offset_right = 46.0
-offset_bottom = 63.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 214.0
+offset_top = 293.5
+offset_right = 443.0
+offset_bottom = 369.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 26
 text = "Start"
+icon_alignment = 1
 script = ExtResource("1_t5uad")
 
 [node name="Button_Quit" type="Button" parent="." unique_id=385316864]
-offset_top = 76.0
-offset_right = 46.0
-offset_bottom = 107.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 214.0
+offset_top = 379.0
+offset_right = 443.0
+offset_bottom = 432.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 24
 text = "Quit"
 script = ExtResource("2_sm2mb")
 
