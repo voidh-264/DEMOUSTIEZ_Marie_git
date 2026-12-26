@@ -19,8 +19,10 @@ enum CharacterActions {
 	Jumping 
 }
 var current_action = CharacterActions.Still
-func _process(delta: float) -> void:
-	print(CharacterActions.keys()[current_action])
+func change_action(new_action : CharacterActions):
+	if current_action != new_action:
+		current_action = new_action
+		print(CharacterActions.keys()[current_action])
 
 #set sounds
 @onready var death_sound: AudioStreamPlayer = $"../Sounds/death_streamplayer"
@@ -43,11 +45,11 @@ func _physics_process(delta):
 	
 	#checks character state
 	if not is_on_floor():
-		current_action = CharacterActions.Jumping
+		change_action(CharacterActions.Jumping)
 	elif velocity.x != 0:
-		current_action = CharacterActions.Walking
+		change_action(CharacterActions.Walking)
 	else:
-		current_action = CharacterActions.Still
+		change_action(CharacterActions.Still)
 	
 	#set var gravity as control of the velocity in the y axis and clamps it to not go overboard
 	velocity.y = clamp(velocity.y+gravity*delta, -098, 098)

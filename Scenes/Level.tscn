@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://dl3ka1tiiuosq" path="res://DEMOUSTIEZ_Marie_project/Scenes/Character.tscn" id="1_haggo"]
 [ext_resource type="PackedScene" uid="uid://dmrqmk7j7elxl" path="res://DEMOUSTIEZ_Marie_project/Scenes/Pickup.tscn" id="2_3jnsl"]
 [ext_resource type="AudioStream" uid="uid://hh0668dbkrsy" path="res://DEMOUSTIEZ_Marie_project/Assets/Audios/death_sound.mp3" id="4_ruaja"]
+[ext_resource type="AudioStream" uid="uid://c3f14prc3a3g1" path="res://DEMOUSTIEZ_Marie_project/Assets/Audios/bonk_sound.mp3" id="5_emh17"]
 [ext_resource type="AudioStream" uid="uid://dbshnpe0toiy3" path="res://DEMOUSTIEZ_Marie_project/Assets/Audios/pickup_sound.mp3" id="5_pahoa"]
 [ext_resource type="PackedScene" uid="uid://dww78xgq07mtm" path="res://DEMOUSTIEZ_Marie_project/Scenes/Flag_Level_Won.tscn" id="6_w4lfm"]
 [ext_resource type="PackedScene" uid="uid://csh2hkbpj3uec" path="res://DEMOUSTIEZ_Marie_project/Scenes/Spawner_Anvil.tscn" id="7_8rcxg"]
@@ -146,6 +147,9 @@ scale = Vector2(0.9, 0.9)
 
 [node name="death_streamplayer" type="AudioStreamPlayer" parent="Sounds" unique_id=1530732754]
 stream = ExtResource("4_ruaja")
+
+[node name="bonk_streamplayer" type="AudioStreamPlayer" parent="Sounds" unique_id=483888163]
+stream = ExtResource("5_emh17")
 
 [node name="pickup_streamplayer" type="AudioStreamPlayer" parent="Sounds" unique_id=680301753]
 stream = ExtResource("5_pahoa")
