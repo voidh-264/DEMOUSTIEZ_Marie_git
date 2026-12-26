@@ -61,6 +61,7 @@ func take_damage():
 	if health<=0:
 		death_sound.play()
 		print("you died !")
+		set_physics_process(false)
 		await death_sound.finished
 		get_tree().reload_current_scene()
 	

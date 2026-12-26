@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://clujlunq7oof3"]
+
+[ext_resource type="Script" uid="uid://cd68rnsq8wp4b" path="res://DEMOUSTIEZ_Marie_project/Scripts/go_to_main.gd" id="2_mgf78"]
+[ext_resource type="Script" uid="uid://dqba00s446rix" path="res://DEMOUSTIEZ_Marie_project/Scripts/start.gd" id="2_oycs6"]
+
+[node name="Level_Won" type="Node2D" unique_id=667187440]
+
+[node name="Label" type="Label" parent="." unique_id=898419588]
+offset_right = 99.0
+offset_bottom = 23.0
+text = "LEVEL WON !"
+
+[node name="Button_Reload" type="Button" parent="." unique_id=663675171]
+offset_top = 32.0
+offset_right = 61.0
+offset_bottom = 63.0
+text = "Reload"
+script = ExtResource("2_oycs6")
+
+[node name="Button_Quit" type="Button" parent="." unique_id=427477434]
+offset_top = 76.0
+offset_right = 46.0
+offset_bottom = 107.0
+text = "Quit"
+script = ExtResource("2_mgf78")
+
+[connection signal="pressed" from="Button_Reload" to="Button_Reload" method="_on_pressed"]
+[connection signal="pressed" from="Button_Quit" to="Button_Quit" method="_on_pressed"]

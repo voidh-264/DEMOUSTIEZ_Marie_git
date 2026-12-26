@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://csh2hkbpj3uec"]
+
+[ext_resource type="Script" uid="uid://b3jwqun0qai6l" path="res://DEMOUSTIEZ_Marie_project/Scripts/spawner_anvil.gd" id="1_fh45d"]
+[ext_resource type="PackedScene" uid="uid://bo88rcveo0k8k" path="res://DEMOUSTIEZ_Marie_project/Scenes/Anvil.tscn" id="2_xrdww"]
+
+[sub_resource type="Curve2D" id="Curve2D_vt0hh"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 648, 0)
+}
+point_count = 2
+
+[node name="Spawner_Anvil" type="Marker2D" unique_id=59037294]
+script = ExtResource("1_fh45d")
+spawning = ExtResource("2_xrdww")
+
+[node name="Timer" type="Timer" parent="." unique_id=1100378671]
+wait_time = 0.5
+autostart = true
+
+[node name="SpawnerPath" type="Path2D" parent="." unique_id=1488114152]
+curve = SubResource("Curve2D_vt0hh")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="SpawnerPath" unique_id=1440717146]
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

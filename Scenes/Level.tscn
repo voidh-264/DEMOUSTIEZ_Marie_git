@@ -1,9 +1,12 @@
 [gd_scene format=3 uid="uid://ce55lfup4i4ra"]
 
+[ext_resource type="Script" uid="uid://dti4fok3a6bpo" path="res://DEMOUSTIEZ_Marie_project/Scripts/ground_death.gd" id="1_8rcxg"]
 [ext_resource type="PackedScene" uid="uid://dl3ka1tiiuosq" path="res://DEMOUSTIEZ_Marie_project/Scenes/Character.tscn" id="1_haggo"]
 [ext_resource type="PackedScene" uid="uid://dmrqmk7j7elxl" path="res://DEMOUSTIEZ_Marie_project/Scenes/Pickup.tscn" id="2_3jnsl"]
-[ext_resource type="PackedScene" uid="uid://bo88rcveo0k8k" path="res://DEMOUSTIEZ_Marie_project/Scenes/Anvil.tscn" id="3_rvgij"]
 [ext_resource type="AudioStream" uid="uid://hh0668dbkrsy" path="res://DEMOUSTIEZ_Marie_project/Assets/Audios/death_sound.mp3" id="4_ruaja"]
+[ext_resource type="AudioStream" uid="uid://dbshnpe0toiy3" path="res://DEMOUSTIEZ_Marie_project/Assets/Audios/pickup_sound.mp3" id="5_pahoa"]
+[ext_resource type="PackedScene" uid="uid://dww78xgq07mtm" path="res://DEMOUSTIEZ_Marie_project/Scenes/Flag_Level_Won.tscn" id="6_w4lfm"]
+[ext_resource type="PackedScene" uid="uid://csh2hkbpj3uec" path="res://DEMOUSTIEZ_Marie_project/Scenes/Spawner_Anvil.tscn" id="7_8rcxg"]
 
 [sub_resource type="Gradient" id="Gradient_nskcs"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
@@ -40,6 +43,7 @@ size = Vector2(183, 71)
 position = Vector2(85, 625)
 collision_layer = 8
 collision_mask = 5
+script = ExtResource("1_8rcxg")
 metadata/_edit_group_ = true
 
 [node name="GroundSprite2D" type="Sprite2D" parent="Walls folder/Ground2D" unique_id=359210512]
@@ -131,32 +135,23 @@ gravity = 80
 [node name="Pickups folder" type="Node" parent="." unique_id=1822144685]
 
 [node name="Pickup" parent="Pickups folder" unique_id=624713180 instance=ExtResource("2_3jnsl")]
-position = Vector2(86, 606)
+position = Vector2(110, 559)
 scale = Vector2(0.9, 0.9)
 
 [node name="Pickup2" parent="Pickups folder" unique_id=1665983478 instance=ExtResource("2_3jnsl")]
 position = Vector2(172, 514)
 scale = Vector2(0.9, 0.9)
 
-[node name="Anvil" parent="." unique_id=2123718624 instance=ExtResource("3_rvgij")]
-position = Vector2(137, 605)
-scale = Vector2(0.7, 0.7)
-collision_layer = 4
-collision_mask = 9
-
-[node name="Anvil2" parent="." unique_id=301417518 instance=ExtResource("3_rvgij")]
-position = Vector2(172.00002, 605)
-scale = Vector2(0.7, 0.7)
-collision_layer = 4
-collision_mask = 9
-
-[node name="Anvil3" parent="." unique_id=498934412 instance=ExtResource("3_rvgij")]
-position = Vector2(204, 605)
-scale = Vector2(0.7, 0.7)
-collision_layer = 4
-collision_mask = 9
-
 [node name="Sounds" type="Node" parent="." unique_id=1539582068]
 
 [node name="death_streamplayer" type="AudioStreamPlayer" parent="Sounds" unique_id=1530732754]
 stream = ExtResource("4_ruaja")
+
+[node name="pickup_streamplayer" type="AudioStreamPlayer" parent="Sounds" unique_id=680301753]
+stream = ExtResource("5_pahoa")
+
+[node name="FlagArea2D" parent="." unique_id=535025198 instance=ExtResource("6_w4lfm")]
+position = Vector2(573, 79)
+metadata/_edit_group_ = true
+
+[node name="Spawner_Anvil" parent="." unique_id=59037294 instance=ExtResource("7_8rcxg")]
